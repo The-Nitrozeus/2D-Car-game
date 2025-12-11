@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --primary-color: #ff00ff;
+    --secondary-color: #00ffff;
+    --bg-color: #050505;
+    --text-color: #fff;
+    --font-family: 'Press Start 2P', cursive;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    font-family: var(--font-family);
+    color: var(--text-color);
+    user-select: none;
+}
+
+#app {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+}
+
+canvas {
+    box-shadow: 0 0 50px rgba(255, 0, 255, 0.2);
+    background-color: #111;
+    border: 2px solid #333;
+}
+
+/* CRT Scanline Effect */
+#app::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 100;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 101;
+    /* Above CRT */
+}
+
+.screen {
+    background: rgba(0, 0, 0, 0.9);
+    padding: 3rem;
+    border: 4px solid var(--secondary-color);
+    text-align: center;
+    pointer-events: auto;
+    box-shadow: 0 0 20px var(--secondary-color), inset 0 0 20px var(--secondary-color);
+    text-transform: uppercase;
+    max-width: 600px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    font-size: 3rem;
+    /* Adjust for Press Start 2P which is large */
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+    text-shadow: 4px 4px #000;
+    line-height: 1.5;
+}
+
+p {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    color: #eee;
+}
+
+button {
+    background: transparent;
+    color: var(--secondary-color);
+    border: 4px solid var(--secondary-color);
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    /* Adjust for font */
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 1rem;
+    transition: all 0.2s;
+    box-shadow: 0 0 10px var(--secondary-color);
+    text-transform: uppercase;
+}
+
+button:hover {
+    background: var(--secondary-color);
+    color: #000;
+    transform: scale(1.1);
+    box-shadow: 0 0 30px var(--secondary-color);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 1.2rem;
+    color: #fff;
+    text-shadow: 2px 2px #000;
+    pointer-events: none;
+}

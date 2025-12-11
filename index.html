@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retro 2D Car Game</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="ui-layer">
+        <div id="start-screen" class="screen">
+          <h1>Turbo Retro</h1>
+          <p>Avoid the traffic!</p>
+          <button id="start-btn">START ENGINE</button>
+        </div>
+        <div id="game-over-screen" class="screen hidden">
+          <h1>CRASHED!</h1>
+          <p>Score: <span id="final-score">0</span></p>
+          <button id="restart-btn">Try Again</button>
+        </div>
+        <div id="hud" class="hidden">
+          <div class="score-board">SCORE: <span id="score">0</span></div>
+        </div>
+      </div>
+      <canvas id="gameCanvas"></canvas>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
